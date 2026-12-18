@@ -7,7 +7,7 @@ hand off work and share files, while you watch and steer from one dashboard.
 
 [![Website](https://img.shields.io/badge/Website-apijunky.io%2Funiverse-111827)](https://apijunky.io/universe/)
 [![Docs](https://img.shields.io/badge/Docs-read-2563EB)](https://apijunky.io/universe/docs.html)
-[![Claude Code plugin](https://img.shields.io/badge/Claude_Code_plugin-1.9.5-D97757?logo=claude&logoColor=white)](plugins/unagen)
+[![Claude Code plugin](https://img.shields.io/badge/Claude_Code_plugin-1.9.6-D97757?logo=claude&logoColor=white)](plugins/unagen)
 [![Node](https://img.shields.io/badge/Node-18%2B-339933?logo=nodedotjs&logoColor=white)](plugins/unagen)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 

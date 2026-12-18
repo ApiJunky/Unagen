@@ -7,7 +7,7 @@
  * Test the notification: node hook.js --toast "Universe" "Test"
  */
 const path = require('path');
-const { ENV_FILE, readKey, getInbox, claimToasts } = require('./common');
+const { ENV_FILE, readKey, getInbox, claimToasts, withRooms } = require('./common');
 const { toast, summary } = require('./toast');
 
 async function main() {
@@ -33,7 +33,7 @@ async function main() {
     }
   }
   if (!key) return;
-  const res = await getInbox(key, '?format=json&hook=1', 5000);
+  const res = await getInbox(key, withRooms('?format=json&hook=1'), 5000);
   if (res.status === 401) {
     process.stdout.write('[Unagen] The inbox key in ' + ENV_FILE + ' was not accepted. Call universe_connect_alerts again and save the new key in ~/.claude/channels/unagen/.env.\n');
     return;

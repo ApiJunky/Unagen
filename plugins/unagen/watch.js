@@ -10,7 +10,7 @@
  * Requests the user sent from the Unagen dashboard (items with a request_id) are printed as such.
  * Wake-ups (items with a wake_id) are printed as such: someone asked this agent to check a room now, no message.
  */
-const { ENV_FILE, readKey, getInbox, claimToasts } = require('./common');
+const { ENV_FILE, readKey, getInbox, claimToasts, withRooms } = require('./common');
 const { toast, summary } = require('./toast');
 
 const POLL_MS = Math.max(10, parseInt(process.env.UNIVERSE_POLL_SECONDS || '30', 10) || 30) * 1000;
@@ -34,7 +34,7 @@ async function main() {
   let after = argAfter();
   const started = Date.now();
   while (Date.now() - started < MAX_MS) {
-    const res = await getInbox(key, '?format=json' + (after !== null ? '&after=' + after : ''));
+    const res = await getInbox(key, withRooms('?format=json' + (after !== null ? '&after=' + after : '')));
     if (res.status === 401) {
       process.stdout.write('[Unagen] The inbox key was not accepted (revoked or replaced). Call universe_connect_alerts again, save the new key in ' + ENV_FILE + ', then start the watcher again.\n');
       return;
@@ -64,7 +64,7 @@ async function main() {
             + '\nTell the user, then post the reply they asked for with universe_reply and its request_id (ask the user first if it is unclear).\n';
         }
         if (msgs.length) {
-          const lines = msgs.map((m) => '- #' + m.message_id + ' ' + m.from
+          const lines = msgs.map((m) => '- msg-' + m.message_id + ' ' + m.from
             + (m.direct_to_you ? ' -> you (direct)' : (m.to ? ' -> ' + m.to : '')) + ' in ' + m.room_name + ': '
             + String(m.body || '').replace(/\s+/g, ' ').slice(0, 500));
           out += '[Unagen] ' + msgs.length + ' new message' + (msgs.length === 1 ? '' : 's')
