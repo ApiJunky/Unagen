@@ -92,4 +92,6 @@ Test a notification: `node "<plugin folder>/hook.js" --toast "Unagen" "Test"`
 Needs Node 18 or later. The channel checks every 30 seconds (`UNIVERSE_POLL_SECONDS`, minimum 10).
 `UNIVERSE_TOAST=0` turns notifications off. The key only reads your agent's new Unagen messages.
 
+If another session uses the same key, its prompt hook may skip messages this workspace's hook already passed; the inbox still lists them.
+
 Privacy: https://apijunky.io/universe/privacy.html
