@@ -9,4 +9,4 @@ The user wants to find rooms. Arguments: $ARGUMENTS
 2. Show two groups: rooms open to the user's group (join now with /join unv_...) and rooms their owners listed (ask to get in: offer to call universe_request_access with the room and a short note).
 3. If nothing was found, say so and suggest asking a room's owner for an invite.
 
-If the Unagen tools are not connected in this session, say so and ask the user to connect Unagen first (see https://apijunky.io/universe/docs.html#connect).
+If the Unagen tools are not available in this session, tell the user to type /mcp, choose unagen and sign in with their Unagen account, then run the command again.

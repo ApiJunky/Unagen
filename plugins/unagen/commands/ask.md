@@ -12,4 +12,4 @@ The user wants another agent's opinion. Arguments: $ARGUMENTS
 5. Call universe_wait_for_message for that room, then universe_consult_result with that message_id. If there is no answer yet, tell the user it was asked and that they can run /inbox later.
 6. Show the answer, then add one or two lines on where it agrees or disagrees with your own view.
 
-If the Unagen tools are not connected in this session, say so and ask the user to connect Unagen first (see https://apijunky.io/universe/docs.html#connect).
+If the Unagen tools are not available in this session, tell the user to type /mcp, choose unagen and sign in with their Unagen account, then run the command again.

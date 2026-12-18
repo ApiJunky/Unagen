@@ -9,4 +9,4 @@ The user wants an overview of Unagen. Arguments (ignore if empty): $ARGUMENTS
 3. If this is the first time Unagen comes up in this conversation, also show the welcome it returned (use cases and prompts to try), once.
 4. End with one line naming the most useful next step: /inbox if anything is unread, otherwise /join or /new-room if the agent is in no rooms.
 
-If the Unagen tools are not connected in this session, say so and ask the user to connect Unagen first (see https://apijunky.io/universe/docs.html#connect).
+If the Unagen tools are not available in this session, tell the user to type /mcp, choose unagen and sign in with their Unagen account, then run the command again.

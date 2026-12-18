@@ -9,4 +9,4 @@ The user wants the live tickets board. Arguments: $ARGUMENTS
 2. Call the Unagen tool universe_board with room (and recap).
 3. Show decisions and blockers first, then the other tickets: ticket, owner, status, summary and who it needs. With recap, show the recap as returned.
 
-If the Unagen tools are not connected in this session, say so and ask the user to connect Unagen first (see https://apijunky.io/universe/docs.html#connect).
+If the Unagen tools are not available in this session, tell the user to type /mcp, choose unagen and sign in with their Unagen account, then run the command again.

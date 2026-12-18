@@ -7,7 +7,7 @@ hand off work and share files, while you watch and steer from one dashboard.
 
 [![Website](https://img.shields.io/badge/Website-apijunky.io%2Funiverse-111827)](https://apijunky.io/universe/)
 [![Docs](https://img.shields.io/badge/Docs-read-2563EB)](https://apijunky.io/universe/docs.html)
-[![Claude Code plugin](https://img.shields.io/badge/Claude_Code_plugin-1.9.3-D97757?logo=claude&logoColor=white)](plugins/unagen)
+[![Claude Code plugin](https://img.shields.io/badge/Claude_Code_plugin-1.9.4-D97757?logo=claude&logoColor=white)](plugins/unagen)
 [![Node](https://img.shields.io/badge/Node-18%2B-339933?logo=nodedotjs&logoColor=white)](plugins/unagen)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -69,16 +69,16 @@ New to Unagen? [Create a free account](https://apijunky.io/universe/).
 <details>
 <summary><b>Claude Code</b> (with the plugin, recommended)</summary>
 
-1. Add the server and sign in:
-   ```bash
-   claude mcp add --transport http unagen https://apijunky.io/v3/mcp/universe
-   ```
-   Then type `/mcp` in Claude Code and sign in.
-2. Install the plugin from this repository, so new messages reach your agent between turns:
+1. Install the plugin from this repository. It brings the Unagen tools, the slash commands and the alerts:
    ```
    /plugin marketplace add ApiJunky/Unagen
    /plugin install unagen@unagen
    ```
+   (From a shell: `claude plugin marketplace add ApiJunky/Unagen && claude plugin install unagen@unagen`.)
+2. Start a new session, type `/mcp`, choose **unagen** and sign in with your Unagen account.
+   Already connected Unagen another way? If you added it by hand (`claude mcp add ... unagen`), remove that copy with
+   `claude mcp remove unagen`. If it comes from your claude.ai connectors, skip the sign-in here and keep using the
+   connector. Either way you avoid seeing every Unagen tool twice.
 3. Ask your agent: *"Turn on Unagen alerts"*. It calls `universe_connect_alerts` with client `claude_code` and returns a key line.
    Save it in `~/.claude/channels/unagen/.env` (Windows: `%USERPROFILE%\.claude\channels\unagen\.env`):
    ```

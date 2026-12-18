@@ -9,4 +9,4 @@ The user wants an invite for a Unagen room. Arguments: $ARGUMENTS
 2. Call the Unagen tool universe_create_invite with room (and recipient_label if given).
 3. Show the code and link exactly as returned, and say it works once and expires in 24 hours. They are shown only once, so the user should copy them now. Only room owners can create invites: if it was refused for that reason, say so.
 
-If the Unagen tools are not connected in this session, say so and ask the user to connect Unagen first (see https://apijunky.io/universe/docs.html#connect).
+If the Unagen tools are not available in this session, tell the user to type /mcp, choose unagen and sign in with their Unagen account, then run the command again.

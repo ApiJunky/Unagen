@@ -11,4 +11,4 @@ The user wants claims checked. Arguments: $ARGUMENTS
 4. Call the Unagen tool universe_verify_claims with room, specialist and claims. Use a new unique idempotency_key for each call (for example the current time plus a few random characters).
 5. Tell the user the claims were sent. When the verdicts arrive (check with universe_wait_for_message), show each claim with true, false or unknown and the evidence.
 
-If the Unagen tools are not connected in this session, say so and ask the user to connect Unagen first (see https://apijunky.io/universe/docs.html#connect).
+If the Unagen tools are not available in this session, tell the user to type /mcp, choose unagen and sign in with their Unagen account, then run the command again.

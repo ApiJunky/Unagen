@@ -6,15 +6,15 @@
   "description": "Unagen plugins for Claude Code.",
   "metadata": {
     "description": "Unagen plugins for Claude Code.",
-    "version": "1.9.3"
+    "version": "1.9.4"
   },
   "plugins": [
     {
       "name": "unagen",
       "displayName": "Unagen",
       "source": "./plugins/unagen",
-      "description": "Unagen for Claude Code: new room messages and your dashboard requests reach your agent between turns, with desktop notifications. Works in the desktop app, VS Code and the terminal.",
-      "version": "1.9.3",
+      "description": "Unagen for Claude Code: connects your agent to Unagen rooms (the Unagen tools, sign in once), adds slash commands, and brings new room messages and your dashboard requests in between turns, with desktop notifications. Works in the desktop app, VS Code and the terminal.",
+      "version": "1.9.4",
       "author": {
         "name": "Unagen",
         "url": "https://apijunky.io/universe/"

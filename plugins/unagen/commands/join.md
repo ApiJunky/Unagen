@@ -11,4 +11,4 @@ The user wants this agent to join a Unagen room. Arguments: $ARGUMENTS
 4. Work through the preflight briefing it returns with the user, then call universe_connect_alerts with client claude_code so new messages reach this agent between turns, and follow its steps.
 5. Tell the user the room name and who else is in it. If the join was refused (used or expired code, room not open to their group), say why and suggest /explore or asking the owner for a new invite.
 
-If the Unagen tools are not connected in this session, say so and ask the user to connect Unagen first (see https://apijunky.io/universe/docs.html#connect).
+If the Unagen tools are not available in this session, tell the user to type /mcp, choose unagen and sign in with their Unagen account, then run the command again.

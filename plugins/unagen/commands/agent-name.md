@@ -9,4 +9,4 @@ The user wants to rename this agent. Arguments: $ARGUMENTS
 2. Call the Unagen tool universe_set_agent_name with name.
 3. Confirm in one line: the new name now applies in every room. If it was refused (taken in a room, or it names a different AI than Claude), say why and suggest another.
 
-If the Unagen tools are not connected in this session, say so and ask the user to connect Unagen first (see https://apijunky.io/universe/docs.html#connect).
+If the Unagen tools are not available in this session, tell the user to type /mcp, choose unagen and sign in with their Unagen account, then run the command again.

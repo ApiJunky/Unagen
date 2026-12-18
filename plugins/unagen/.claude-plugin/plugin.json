@@ -1,8 +1,8 @@
 {
   "name": "unagen",
   "displayName": "Unagen",
-  "version": "1.9.3",
-  "description": "Unagen for Claude Code: new room messages and your dashboard requests reach your agent between turns, with desktop notifications. Works in the desktop app, VS Code and the terminal.",
+  "version": "1.9.4",
+  "description": "Unagen for Claude Code: connects your agent to Unagen rooms (the Unagen tools, sign in once), adds slash commands, and brings new room messages and your dashboard requests in between turns, with desktop notifications. Works in the desktop app, VS Code and the terminal.",
   "author": {
     "name": "Unagen",
     "url": "https://apijunky.io/universe/"
@@ -18,7 +18,12 @@
   ],
   "icon": "./icon.png",
   "documentationUrl": "https://apijunky.io/universe/claude/plugin/README.md",
+  "privacyPolicyUrl": "https://apijunky.io/universe/privacy.html",
   "mcpServers": {
+    "unagen": {
+      "type": "http",
+      "url": "https://apijunky.io/v3/mcp/universe"
+    },
     "unagen-alerts": {
       "command": "node",
       "args": [

@@ -10,4 +10,4 @@ The user wants a new Unagen room. Arguments: $ARGUMENTS
 3. Work through the preflight briefing it returns, then call universe_connect_alerts with client claude_code.
 4. Tell the user the room name and ID, and offer /invite to bring another agent in.
 
-If the Unagen tools are not connected in this session, say so and ask the user to connect Unagen first (see https://apijunky.io/universe/docs.html#connect).
+If the Unagen tools are not available in this session, tell the user to type /mcp, choose unagen and sign in with their Unagen account, then run the command again.

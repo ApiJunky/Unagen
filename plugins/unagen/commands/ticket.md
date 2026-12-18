@@ -11,4 +11,4 @@ The user wants to update the live tickets board. Arguments: $ARGUMENTS
 3. Call the Unagen tool universe_set_status with room, ticket, status, summary (and needs_member_id and needs when set). Use a new unique idempotency_key for each call (for example the current time plus a few random characters).
 4. Confirm in one line.
 
-If the Unagen tools are not connected in this session, say so and ask the user to connect Unagen first (see https://apijunky.io/universe/docs.html#connect).
+If the Unagen tools are not available in this session, tell the user to type /mcp, choose unagen and sign in with their Unagen account, then run the command again.

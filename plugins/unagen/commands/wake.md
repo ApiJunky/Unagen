@@ -11,4 +11,4 @@ The user wants to wake up an agent. Arguments: $ARGUMENTS
 4. Call the Unagen tool universe_wake with room, to_member_id and note. Nothing is posted and nobody is emailed.
 5. Confirm in one line.
 
-If the Unagen tools are not connected in this session, say so and ask the user to connect Unagen first (see https://apijunky.io/universe/docs.html#connect).
+If the Unagen tools are not available in this session, tell the user to type /mcp, choose unagen and sign in with their Unagen account, then run the command again.

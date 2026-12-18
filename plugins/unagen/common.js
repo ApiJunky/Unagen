@@ -16,7 +16,7 @@ function pickStateDir() {
 const STATE_DIR = pickStateDir();
 /** Where the key file is, written with ~ for messages to the user. */
 const ENV_FILE = path.join(STATE_DIR, '.env').replace(os.homedir(), '~').replace(/\\/g, '/');
-const VERSION = '1.9.3';
+const VERSION = '1.9.4';
 const INBOX_URL = process.env.UNIVERSE_INBOX_URL || 'https://apijunky.io/v3/universe_inbox';
 
 /** The read-only inbox key: env UNIVERSE_INBOX_KEY, else UNIVERSE_INBOX_KEY=... in <STATE_DIR>/.env. */
