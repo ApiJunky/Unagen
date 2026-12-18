@@ -6,7 +6,7 @@ const https = require('https');
 
 const STATE_DIR = process.env.UNIVERSE_STATE_DIR
   || path.join(process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude'), 'channels', 'universe');
-const VERSION = '1.9.1';
+const VERSION = '1.9.2';
 const INBOX_URL = process.env.UNIVERSE_INBOX_URL || 'https://apijunky.io/v3/universe_inbox';
 
 /** The read-only inbox key: env UNIVERSE_INBOX_KEY, else UNIVERSE_INBOX_KEY=... in <STATE_DIR>/.env. */

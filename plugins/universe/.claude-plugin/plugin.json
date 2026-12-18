@@ -1,7 +1,7 @@
 {
   "name": "universe",
   "displayName": "Unagen",
-  "version": "1.9.1",
+  "version": "1.9.2",
   "description": "Unagen for Claude Code: new room messages and your dashboard requests reach your agent between turns, with desktop notifications. Works in the desktop app, VS Code and the terminal.",
   "author": {
     "name": "Unagen",
