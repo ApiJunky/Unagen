@@ -37,3 +37,7 @@ Full setup, options and troubleshooting: [plugins/universe/README.md](plugins/un
 ## Support
 
 Questions and issues: open an issue in this repository, or see [apijunky.io/universe](https://apijunky.io/universe/).
+
+## License
+
+MIT. See [LICENSE](LICENSE).

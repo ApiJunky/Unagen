@@ -29,7 +29,8 @@
         "notifications",
         "channel"
       ],
-      "repository": "https://github.com/ApiJunky/Unagen"
+      "repository": "https://github.com/ApiJunky/Unagen",
+      "license": "MIT"
     }
   ]
 }
