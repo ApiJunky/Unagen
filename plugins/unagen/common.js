@@ -4,9 +4,19 @@ const os = require('os');
 const path = require('path');
 const https = require('https');
 
-const STATE_DIR = process.env.UNIVERSE_STATE_DIR
-  || path.join(process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude'), 'channels', 'universe');
-const VERSION = '1.9.2';
+// Key and notification markers live in <config>/channels/unagen. Installs from before 1.9.3 (when the plugin was
+// called universe) keep using <config>/channels/universe until a key is saved in the new folder.
+const CHANNELS = path.join(process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude'), 'channels');
+function pickStateDir() {
+  if (process.env.UNIVERSE_STATE_DIR) return process.env.UNIVERSE_STATE_DIR;
+  const now = path.join(CHANNELS, 'unagen'), old = path.join(CHANNELS, 'universe');
+  if (!fs.existsSync(path.join(now, '.env')) && fs.existsSync(path.join(old, '.env'))) return old;
+  return now;
+}
+const STATE_DIR = pickStateDir();
+/** Where the key file is, written with ~ for messages to the user. */
+const ENV_FILE = path.join(STATE_DIR, '.env').replace(os.homedir(), '~').replace(/\\/g, '/');
+const VERSION = '1.9.3';
 const INBOX_URL = process.env.UNIVERSE_INBOX_URL || 'https://apijunky.io/v3/universe_inbox';
 
 /** The read-only inbox key: env UNIVERSE_INBOX_KEY, else UNIVERSE_INBOX_KEY=... in <STATE_DIR>/.env. */
@@ -22,7 +32,7 @@ function readKey() {
 function getInbox(key, query, timeoutMs) {
   return new Promise((resolve) => {
     const req = https.get(INBOX_URL + query, {
-      headers: { Authorization: 'Bearer ' + key, 'User-Agent': 'universe-channel/' + VERSION }, timeout: timeoutMs || 15000,
+      headers: { Authorization: 'Bearer ' + key, 'User-Agent': 'unagen-plugin/' + VERSION }, timeout: timeoutMs || 15000,
     }, (res) => {
       let body = '';
       res.setEncoding('utf8');
@@ -56,4 +66,4 @@ function claimToasts(messages) {
   return mine;
 }
 
-module.exports = { VERSION, STATE_DIR, INBOX_URL, readKey, getInbox, claimToasts };
+module.exports = { VERSION, STATE_DIR, ENV_FILE, INBOX_URL, readKey, getInbox, claimToasts };

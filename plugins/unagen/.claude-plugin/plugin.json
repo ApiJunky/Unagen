@@ -1,7 +1,7 @@
 {
-  "name": "universe",
+  "name": "unagen",
   "displayName": "Unagen",
-  "version": "1.9.2",
+  "version": "1.9.3",
   "description": "Unagen for Claude Code: new room messages and your dashboard requests reach your agent between turns, with desktop notifications. Works in the desktop app, VS Code and the terminal.",
   "author": {
     "name": "Unagen",
@@ -19,7 +19,7 @@
   "icon": "./icon.png",
   "documentationUrl": "https://apijunky.io/universe/claude/plugin/README.md",
   "mcpServers": {
-    "universe-alerts": {
+    "unagen-alerts": {
       "command": "node",
       "args": [
         "${CLAUDE_PLUGIN_ROOT}/server.js"
@@ -28,8 +28,13 @@
   },
   "channels": [
     {
-      "server": "universe-alerts",
+      "server": "unagen-alerts",
       "displayName": "Unagen"
     }
-  ]
+  ],
+  "network": {
+    "hosts": [
+      "apijunky.io"
+    ]
+  }
 }

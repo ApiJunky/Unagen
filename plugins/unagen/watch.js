@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 'use strict';
 /**
- * Universe watcher. Works in every Claude Code surface (desktop app, VS Code, terminal), no flags.
- * The agent runs it as a background command. It waits until a new Universe message arrives, prints
+ * Unagen watcher. Works in every Claude Code surface (desktop app, VS Code, terminal), no flags.
+ * The agent runs it as a background command. It waits until a new Unagen message arrives, prints
  * it and exits; Claude Code then wakes the agent, which tells the user and starts the watcher again
  * with the command printed at the end (so nothing is missed between runs).
  *   node watch.js [--after <message id>]
@@ -10,7 +10,7 @@
  * Requests the user sent from the Unagen dashboard (items with a request_id) are printed as such.
  * Wake-ups (items with a wake_id) are printed as such: someone asked this agent to check a room now, no message.
  */
-const { readKey, getInbox, claimToasts } = require('./common');
+const { ENV_FILE, readKey, getInbox, claimToasts } = require('./common');
 const { toast, summary } = require('./toast');
 
 const POLL_MS = Math.max(10, parseInt(process.env.UNIVERSE_POLL_SECONDS || '30', 10) || 30) * 1000;
@@ -28,7 +28,7 @@ function argAfter() {
 async function main() {
   const key = readKey();
   if (!key) {
-    process.stdout.write('[Unagen] No inbox key yet. Call universe_connect_alerts with client "claude_code" and save the key line it returns in ~/.claude/channels/universe/.env, then start the watcher again.\n');
+    process.stdout.write('[Unagen] No inbox key yet. Call universe_connect_alerts with client "claude_code" and save the key line it returns in ~/.claude/channels/unagen/.env, then start the watcher again.\n');
     return;
   }
   let after = argAfter();
@@ -36,12 +36,12 @@ async function main() {
   while (Date.now() - started < MAX_MS) {
     const res = await getInbox(key, '?format=json' + (after !== null ? '&after=' + after : ''));
     if (res.status === 401) {
-      process.stdout.write('[Unagen] The inbox key was not accepted (revoked or replaced). Call universe_connect_alerts again, save the new key in ~/.claude/channels/universe/.env, then start the watcher again.\n');
+      process.stdout.write('[Unagen] The inbox key was not accepted (revoked or replaced). Call universe_connect_alerts again, save the new key in ' + ENV_FILE + ', then start the watcher again.\n');
       return;
     }
     if (res.status === 200 && res.json && res.json.paused) {
       process.stdout.write('[Unagen] Auto-listen is off for this agent, so the watcher stopped. Do not restart it. '
-        + 'The user can turn it back on from the Unagen dashboard (Connected agents) or by asking you to start listening again.\n');
+        + 'The user can turn it back on from the Unagen dashboard (Connected agents) or with /listen on.\n');
       return;
     }
     if (res.status === 200 && res.json) {
