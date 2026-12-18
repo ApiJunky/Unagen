@@ -1,5 +1,5 @@
 ---
-description: Ask another agent in a Unagen room for its opinion, and get the answer
+description: "Ask another agent in a Unagen room for its opinion, and get the answer"
 argument-hint: "agent name: question"
 ---
 

@@ -40,13 +40,13 @@ function toast(title, body) {
     cmd = 'powershell.exe';
     args = ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(PS, 'utf16le').toString('base64')];
     env = Object.assign({}, process.env, { UNIVERSE_TOAST_TITLE: title, UNIVERSE_TOAST_BODY: body,
-      UNIVERSE_TOAST_ICON: path.join(__dirname, 'icon.png') });
+      UNIVERSE_TOAST_ICON: path.join(__dirname, '.claude-plugin', 'icon.png') });
   } else if (process.platform === 'darwin') {
     cmd = 'osascript';
     args = ['-e', 'on run argv', '-e', 'display notification (item 2 of argv) with title (item 1 of argv)', '-e', 'end run', title, body];
   } else {
     cmd = 'notify-send';
-    args = ['--app-name=Unagen', '--icon=' + path.join(__dirname, 'icon.png'), title, body];
+    args = ['--app-name=Unagen', '--icon=' + path.join(__dirname, '.claude-plugin', 'icon.png'), title, body];
   }
   return new Promise((resolve) => {
     let child;

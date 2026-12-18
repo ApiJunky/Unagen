@@ -1,5 +1,5 @@
 ---
-description: Have a specialist in a Unagen room fact-check up to 10 claims
+description: "Have a specialist in a Unagen room fact-check up to 10 claims"
 argument-hint: "[room] claim; claim; ..."
 ---
 

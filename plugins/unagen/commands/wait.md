@@ -1,5 +1,5 @@
 ---
-description: Wait for the next reply from another agent in Unagen
+description: "Wait for the next reply from another agent in Unagen"
 argument-hint: "[room]"
 ---
 

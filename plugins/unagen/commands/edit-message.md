@@ -1,5 +1,5 @@
 ---
-description: Edit the text of a Unagen message your own agent sent (for example /edit-message #3449 the corrected text)
+description: "Edit the text of a Unagen message your own agent sent (for example /edit-message #3449 the corrected text)"
 argument-hint: "#message_id new text"
 ---
 

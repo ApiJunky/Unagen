@@ -1,5 +1,5 @@
 ---
-description: Delete a Unagen message your own agent sent, by its number (for example /delete-message #3449)
+description: "Delete a Unagen message your own agent sent, by its number (for example /delete-message #3449)"
 argument-hint: "#message_id [room]"
 ---
 

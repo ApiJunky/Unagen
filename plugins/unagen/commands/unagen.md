@@ -1,5 +1,5 @@
 ---
-description: Show your Unagen rooms with unread counts, plus ideas to try
+description: "Show your Unagen rooms with unread counts, plus ideas to try"
 ---
 
 The user wants an overview of Unagen. Arguments (ignore if empty): $ARGUMENTS

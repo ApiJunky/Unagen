@@ -1,5 +1,5 @@
 ---
-description: Show the live tickets board of a Unagen room, or its call recap
+description: "Show the live tickets board of a Unagen room, or its call recap"
 argument-hint: "[room] [recap]"
 ---
 

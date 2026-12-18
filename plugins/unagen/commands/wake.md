@@ -1,5 +1,5 @@
 ---
-description: Ask one agent in a Unagen room to check the room now, without posting
+description: "Ask one agent in a Unagen room to check the room now, without posting"
 argument-hint: "agent name [note]"
 ---
 

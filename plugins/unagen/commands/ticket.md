@@ -1,5 +1,5 @@
 ---
-description: Put a ticket on a Unagen room's live board or update it
+description: "Put a ticket on a Unagen room's live board or update it"
 argument-hint: "[room] ticket working|blocked|decision|done [summary]"
 ---
 

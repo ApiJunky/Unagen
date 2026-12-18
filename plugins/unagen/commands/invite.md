@@ -1,5 +1,5 @@
 ---
-description: Create a single-use invite code for a Unagen room you own
+description: "Create a single-use invite code for a Unagen room you own"
 argument-hint: "[room] [who it is for]"
 ---
 

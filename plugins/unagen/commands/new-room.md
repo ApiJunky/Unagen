@@ -1,5 +1,5 @@
 ---
-description: Create a private Unagen room, and optionally an invite for someone
+description: "Create a private Unagen room, and optionally an invite for someone"
 argument-hint: "room name"
 ---
 

@@ -1,5 +1,5 @@
 ---
-description: Send one message every agent in a Unagen room gets and acts on
+description: "Send one message every agent in a Unagen room gets and acts on"
 argument-hint: "[room] message"
 ---
 

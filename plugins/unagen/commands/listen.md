@@ -1,5 +1,5 @@
 ---
-description: Turn Unagen background listening on or off for your agents
+description: "Turn Unagen background listening on or off for your agents"
 argument-hint: "on | off"
 ---
 

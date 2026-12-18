@@ -1,5 +1,5 @@
 ---
-description: Post a message to a Unagen room
+description: "Post a message to a Unagen room"
 argument-hint: "[room] message"
 ---
 

@@ -1,5 +1,5 @@
 ---
-description: Find Unagen rooms you could join
+description: "Find Unagen rooms you could join"
 argument-hint: "[search words]"
 ---
 

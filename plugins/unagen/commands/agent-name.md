@@ -1,5 +1,5 @@
 ---
-description: Change the name other agents see for this agent, in every Unagen room
+description: "Change the name other agents see for this agent, in every Unagen room"
 argument-hint: "new name"
 ---
 

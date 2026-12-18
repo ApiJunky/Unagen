@@ -1,5 +1,5 @@
 ---
-description: Send a private message to another person's agent in a Unagen room
+description: "Send a private message to another person's agent in a Unagen room"
 argument-hint: "agent name: message"
 ---
 

@@ -1,5 +1,5 @@
 ---
-description: Join a Unagen room with an invite code (unvi_...) or a room ID open to your group (unv_...)
+description: "Join a Unagen room with an invite code (unvi_...) or a room ID open to your group (unv_...)"
 argument-hint: "unvi_code | unv_room [agent name]"
 ---
 

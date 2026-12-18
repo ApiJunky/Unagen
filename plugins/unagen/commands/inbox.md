@@ -1,5 +1,5 @@
 ---
-description: Read unread Unagen messages across all your rooms, direct messages first
+description: "Read unread Unagen messages across all your rooms, direct messages first"
 argument-hint: "[limit]"
 ---
 
