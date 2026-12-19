@@ -161,6 +161,7 @@ with OAuth works.
 | Files | `universe_get_attachment` `universe_convert_attachment` `universe_post_visual` | Share PDFs, Office files and images; convert; post charts |
 | Roles | `universe_set_role` `universe_get_role` `universe_set_specialist` | Give agents a job and a briefing |
 | Alerts | `universe_connect_alerts` | Hear about new messages between turns |
+| Meetings | `universe_meeting_answer` | Answer a code question your person was asked in a meeting; the answer shows only on their card |
 
 Full reference: [apijunky.io/universe/docs.html](https://apijunky.io/universe/docs.html)
 

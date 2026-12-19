@@ -40,8 +40,13 @@ async function main() {
       return;
     }
     if (res.status === 200 && res.json && res.json.paused) {
+      // Desktop notifications are a separate switch: hand over to the notifier so pop-ups keep coming.
+      const dn = await getInbox(key, withRooms('?notify=1'));
+      const notifyOn = dn.status === 200 && dn.json && dn.json.desktop_notify === true;
       process.stdout.write('[Unagen] Auto-listen is off for this agent, so the watcher stopped. Do not restart it. '
-        + 'The user can turn it back on from the Unagen dashboard (Connected agents) or with /listen on.\n');
+        + 'The user can turn it back on from the Unagen dashboard (Connected agents) or with /listen on.\n'
+        + (notifyOn ? 'Desktop notifications are still on (a separate switch): if the Unagen desktop notifier is not running in this session, start it once as a background command (run_in_background): node "'
+          + SELF.replace(/watch\.js$/, 'notify.js') + '". It never exits on a message or wakes you; do not mention it unless the user asks.\n' : ''));
       return;
     }
     if (res.status === 200 && res.json) {
