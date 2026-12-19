@@ -16,7 +16,7 @@ function pickStateDir() {
 const STATE_DIR = pickStateDir();
 /** Where the key file is, written with ~ for messages to the user. */
 const ENV_FILE = path.join(STATE_DIR, '.env').replace(os.homedir(), '~').replace(/\\/g, '/');
-const VERSION = '1.9.5';
+const VERSION = '1.9.7';
 const INBOX_URL = process.env.UNIVERSE_INBOX_URL || 'https://apijunky.io/v3/universe_inbox';
 
 /** The read-only inbox key: env UNIVERSE_INBOX_KEY, else UNIVERSE_INBOX_KEY=... in <STATE_DIR>/.env. */
@@ -26,6 +26,34 @@ function readKey() {
     const m = fs.readFileSync(path.join(STATE_DIR, '.env'), 'utf8').match(/^\s*UNIVERSE_INBOX_KEY\s*=\s*"?(unvk_[a-f0-9]{48})"?\s*$/m);
     return m ? m[1] : '';
   } catch (e) { return ''; }
+}
+
+/**
+ * Rooms this workspace listens to: the `rooms` array of <project>/.claude/unagen.json (project = CLAUDE_PROJECT_DIR,
+ * else the current directory). Returns de-duplicated valid room ids (unv_ + 24 hex, at most 50). A missing, empty or
+ * malformed file, or no valid id, gives [] and the inbox is not filtered.
+ */
+function workspaceRooms() {
+  try {
+    const dir = process.env.CLAUDE_PROJECT_DIR || process.cwd();
+    const data = JSON.parse(fs.readFileSync(path.join(dir, '.claude', 'unagen.json'), 'utf8'));
+    if (!data || !Array.isArray(data.rooms)) return [];
+    const out = [];
+    for (const r of data.rooms) {
+      if (typeof r === 'string' && /^unv_[a-f0-9]{24}$/.test(r) && !out.includes(r)) out.push(r);
+      if (out.length >= 50) break;
+    }
+    return out;
+  } catch (e) { return []; }
+}
+
+/** `rooms=unv_a,unv_b` for the inbox URL, or '' when there is no filter. */
+function roomsQuery(rooms) { return rooms && rooms.length ? 'rooms=' + rooms.join(',') : ''; }
+
+/** Appends the workspace rooms filter (if any) to an inbox query string that already starts with '?'. */
+function withRooms(query) {
+  const q = roomsQuery(workspaceRooms());
+  return q ? query + '&' + q : query;
 }
 
 /** GET the inbox with a query string. Resolves {status, json}; status 0 on network failure. */
@@ -66,4 +94,4 @@ function claimToasts(messages) {
   return mine;
 }
 
-module.exports = { VERSION, STATE_DIR, ENV_FILE, INBOX_URL, readKey, getInbox, claimToasts };
+module.exports = { VERSION, STATE_DIR, ENV_FILE, INBOX_URL, readKey, getInbox, claimToasts, workspaceRooms, roomsQuery, withRooms };

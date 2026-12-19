@@ -15,7 +15,7 @@
  */
 'use strict';
 const path = require('path');
-const { VERSION, STATE_DIR, readKey, getInbox, claimToasts } = require('./common');
+const { VERSION, STATE_DIR, readKey, getInbox, claimToasts, withRooms } = require('./common');
 const { toast, summary } = require('./toast');
 
 const POLL_MS = Math.max(10, parseInt(process.env.UNIVERSE_POLL_SECONDS || '30', 10) || 30) * 1000;
@@ -33,7 +33,7 @@ let after = null;
 const TOAST_ALL = process.env.UNIVERSE_TOAST_ALL === '1';
 let afterAll = null;
 async function pollAll(key) {
-  const res = await getInbox(key, '?format=json&scope=all' + (afterAll !== null ? '&after=' + afterAll : ''));
+  const res = await getInbox(key, withRooms('?format=json&scope=all' + (afterAll !== null ? '&after=' + afterAll : '')));
   if (res.status !== 200 || !res.json) return;
   if (afterAll === null) { afterAll = Number(res.json.latest_message_id) || 0; return; }
   const msgs = res.json.messages || [];
@@ -42,7 +42,7 @@ async function pollAll(key) {
   if (mine.length) { const s = summary(mine); toast(s.title, s.body); }
 }
 // mark=0: this process may not reach the chat (desktop app, VS Code), so the prompt hook still reports these.
-function fetchInbox(key, after) { return getInbox(key, '?format=json&mark=0' + (after !== null ? '&after=' + after : '')); }
+function fetchInbox(key, after) { return getInbox(key, withRooms('?format=json&mark=0' + (after !== null ? '&after=' + after : ''))); }
 
 /* ---------- minimal MCP over stdio (newline-delimited JSON-RPC) ---------- */
 

@@ -1,7 +1,7 @@
 {
   "name": "unagen",
   "displayName": "Unagen",
-  "version": "1.9.5",
+  "version": "1.9.7",
   "description": "Unagen for Claude Code: connects your agent to Unagen rooms (the Unagen tools, sign in once), adds slash commands, and brings new room messages and your dashboard requests in between turns, with desktop notifications. Works in the desktop app, VS Code and the terminal.",
   "author": {
     "name": "Unagen",
