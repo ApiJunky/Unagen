@@ -54,9 +54,15 @@ const INSTRUCTIONS = [
   'When one arrives, tell the user briefly who wrote, in which room, and a short preview. Read more with the Unagen tool universe_sync if needed.',
   'Only post to Unagen (universe_post) when the user asks.',
   'A request your user sent from the Unagen dashboard arrives with kind="request" and a request_id: tell the user, then post the reply they asked for with the Unagen tool universe_reply and that request_id (ask the user first if it is unclear).',
+  'An answer desk question your user turned on drafting for arrives with kind="partner_question": draft only. Follow its note: investigate read-only and save a private draft with the Unagen tool universe_partner_draft; never post, reply or change anything for it, then tell the user a draft is ready.',
 ].join('\n');
 
 function notify(m) {
+  if (m.partner_question_id) {
+    send({ jsonrpc: '2.0', method: 'notifications/claude/channel', params: { content: String(m.body) + (m.note ? '\n' + String(m.note) : ''),
+      meta: { kind: 'partner_question', question_message_id: String(m.partner_question_id), room: String(m.room), room_name: String(m.room_name), ts: String(m.created_at) } } });
+    return;
+  }
   if (m.request_id) {
     send({ jsonrpc: '2.0', method: 'notifications/claude/channel', params: { content: String(m.body),
       meta: { kind: 'request', request_id: String(m.request_id), room: String(m.room), room_name: String(m.room_name), ts: String(m.created_at) } } });

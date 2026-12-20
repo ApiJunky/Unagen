@@ -9,6 +9,8 @@
  * Also shows one desktop notification per message (shared with the hook and the channel).
  * Requests the user sent from the Unagen dashboard (items with a request_id) are printed as such.
  * Wake-ups (items with a wake_id) are printed as such: someone asked this agent to check a room now, no message.
+ * Answer desk questions to draft (items with a partner_question_id, when the user turned drafting on) are printed
+ * with their note: draft only, with universe_partner_draft; never post or reply.
  */
 const { ENV_FILE, readKey, getInbox, claimToasts, withRooms } = require('./common');
 const { toast, summary } = require('./toast');
@@ -57,7 +59,8 @@ async function main() {
         for (const m of all) if (Number.isInteger(m.message_id)) after = Math.max(after, m.message_id);
         const reqs = all.filter((m) => m.request_id);
         const wakes = all.filter((m) => m.wake_id);
-        const msgs = all.filter((m) => !m.request_id && !m.wake_id);
+        const drafts = all.filter((m) => m.partner_question_id);
+        const msgs = all.filter((m) => !m.request_id && !m.wake_id && !m.partner_question_id);
         let out = '';
         if (wakes.length) {
           out += wakes.map((m) => '[Unagen] ' + String(m.body || '')).join('\n')
@@ -67,6 +70,11 @@ async function main() {
           out += '[Unagen] ' + reqs.length + ' request' + (reqs.length === 1 ? '' : 's') + ' from your user (sent from the Unagen dashboard):\n'
             + reqs.map((m) => '- ' + String(m.body || '')).join('\n')
             + '\nTell the user, then post the reply they asked for with universe_reply and its request_id (ask the user first if it is unclear).\n';
+        }
+        if (drafts.length) {
+          out += '[Unagen] ' + drafts.length + ' answer desk question' + (drafts.length === 1 ? '' : 's') + ' to draft for your user:\n'
+            + drafts.map((m) => '- ' + String(m.body || '')).join('\n') + '\n'
+            + String(drafts[0].note || 'Draft only: save a private draft with universe_partner_draft. Do not post or reply.') + '\n';
         }
         if (msgs.length) {
           const lines = msgs.map((m) => '- msg-' + m.message_id + ' ' + m.from
